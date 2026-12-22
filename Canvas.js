@@ -275,14 +275,19 @@ class Canvas {
     localStorage.setItem("pc-canvas-data", JSON.stringify(d));
   }
 
-  addImage() {
+  addImage(image) {
     var _this = this;
+    if (image) return loadImage(image);
     var fp = document.createElement("input");
     fp.type = "file";
+    fp.onchange = () => {
+      if (fp.files.length) loadImage(fp.files[0]);
+    };
     fp.click();
-    fp.onchange = function (e) {
+
+    function loadImage(file) {
       var reader = new FileReader();
-      reader.readAsDataURL(e.target.files[0]);
+      reader.readAsDataURL(file);
       reader.onload = function () {
         var uimg = new Image();
         uimg.src = reader.result;

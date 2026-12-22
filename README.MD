@@ -156,3 +156,22 @@ You can install it either from the Dropdown or using the "Add to Home Screen" Bu
 ## Some Pixel Arts Made with PixelCraft
 
 <img src="https://user-images.githubusercontent.com/17960677/96029683-a14d6380-0e78-11eb-8901-bff832a4cb6e.gif" alt="canvas (1)" width="250" height="250" ><img src="https://user-images.githubusercontent.com/17960677/96029686-a3afbd80-0e78-11eb-8c03-0f407a5110fd.gif" alt="canvas (2)" width="250" height="250"><img src="https://user-images.githubusercontent.com/17960677/96029693-a4e0ea80-0e78-11eb-9528-1b303a89599e.gif" alt="canvas" width="250" height="250"><img src="https://user-images.githubusercontent.com/17960677/96029696-a5798100-0e78-11eb-8653-43ebc672f1d6.gif" alt="canvas (29)" width="250" height="250"><img src="https://user-images.githubusercontent.com/17960677/96029700-a7434480-0e78-11eb-8505-3b6539bc39d2.gif" alt="canvas (9)" width="250" height="250">
+
+## Optional local image generator
+
+A host can define `window.generateRaster` before editor startup. Choose a grid size, open the ☰ menu and choose Generate image. Confirm to sample the result over the current grid.
+The command is absent by default. The function takes no arguments and returns a promise
+for a PNG, JPEG or WebP Blob, or null on cancel. Reject on failure. Keep credentials,
+prompts and any charge confirmation in the host. The editor sends no drawing data.
+
+To try this without a service, put this script in the page head before the editor scripts.
+
+```html
+<script>
+window.generateRaster = () => new Promise(resolve => {
+  const canvas = document.createElement("canvas");
+  canvas.getContext("2d").fillRect(0, 0, 300, 150);
+  canvas.toBlob(resolve);
+});
+</script>
+```

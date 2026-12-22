@@ -302,6 +302,36 @@ document.querySelector("#close").onclick = function () {
   });
 }
 
+// Only show this command when a local host supplies a generator.
+if (typeof window.generateRaster === "function") {
+  const generate = document.createElement("li");
+  generate.textContent = "Generate image…";
+  document.querySelector(".menu").prepend(generate);
+  let busy = false;
+  generate.onclick = async () => {
+    if (busy || !window.board) return;
+    busy = true;
+    generate.textContent = "Generating…";
+    try {
+      const image = await window.generateRaster();
+      if (!image) return;
+      if (!(image instanceof Blob) || !/^image\/(png|jpeg|webp)$/.test(image.type)) {
+        throw new Error("Unsupported raster");
+      }
+      const bitmap = await createImageBitmap(image);
+      bitmap.close();
+      if (confirm("Replace the current grid with the generated image?")) {
+        board.addImage(image);
+      }
+    } catch (error) {
+      alert("Could not generate an image. Check the local generator.");
+    } finally {
+      busy = false;
+      generate.textContent = "Generate image…";
+    }
+  };
+}
+
 document.querySelector(".menubtn").onclick = function () {
   document.querySelector(".menu").style.display = document.querySelector(".menu").style.display != "block" ? "block" : "none";
 }
